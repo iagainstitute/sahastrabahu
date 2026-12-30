@@ -79,11 +79,10 @@ export function StorySections({ locale }: StorySectionsProps) {
             <GoldRule className="my-5 w-16" delay={0.12} />
             <RevealText delay={0.18}>
               <blockquote
-                className={`text-[#EDE6DA] ${
-                  isHi
-                    ? "font-devanagari text-2xl leading-[1.45] sm:text-4xl"
-                    : "font-cinzel text-2xl leading-[1.28] tracking-[0.04em] sm:text-4xl lg:text-[2.65rem]"
-                }`}
+                className={`text-[#EDE6DA] ${isHi
+                  ? "font-devanagari text-2xl leading-[1.45] sm:text-4xl"
+                  : "font-cinzel text-2xl leading-[1.28] tracking-[0.04em] sm:text-4xl lg:text-[2.65rem]"
+                  }`}
               >
                 “{t.overture.quote}”
               </blockquote>
@@ -141,11 +140,10 @@ export function StorySections({ locale }: StorySectionsProps) {
             </RevealText>
             <RevealText delay={0.3}>
               <p
-                className={`mt-6 border-l border-[#D9A441]/55 pl-4 text-[#EDE6DA]/80 ${
-                  isHi
-                    ? "font-devanagari text-base leading-[1.75]"
-                    : "font-serif-editorial text-lg italic leading-[1.5]"
-                }`}
+                className={`mt-6 border-l border-[#D9A441]/55 pl-4 text-[#EDE6DA]/80 ${isHi
+                  ? "font-devanagari text-base leading-[1.75]"
+                  : "font-serif-editorial text-lg italic leading-[1.5]"
+                  }`}
               >
                 {t.king.epigraph}
               </p>
@@ -193,11 +191,10 @@ export function StorySections({ locale }: StorySectionsProps) {
             </RevealText>
             <RevealText delay={0.3}>
               <p
-                className={`mt-6 border-l border-[#D9A441]/55 pl-4 text-[#EDE6DA]/80 ${
-                  isHi
-                    ? "font-devanagari text-base leading-[1.75]"
-                    : "font-serif-editorial text-lg italic leading-[1.5]"
-                }`}
+                className={`mt-6 border-l border-[#D9A441]/55 pl-4 text-[#EDE6DA]/80 ${isHi
+                  ? "font-devanagari text-base leading-[1.75]"
+                  : "font-serif-editorial text-lg italic leading-[1.5]"
+                  }`}
               >
                 {t.city.epigraph}
               </p>
@@ -219,13 +216,11 @@ export function StorySections({ locale }: StorySectionsProps) {
                         key={mode}
                         type="button"
                         onClick={() => setCityMood(mode)}
-                        className={`relative cursor-pointer pb-1 transition-colors duration-300 ${
-                          active ? "text-[#D9A441]" : "text-[#B8A68A]/65 hover:text-[#EDE6DA]"
-                        } ${
-                          isHi
+                        className={`relative cursor-pointer pb-1 transition-colors duration-300 ${active ? "text-[#D9A441]" : "text-[#B8A68A]/65 hover:text-[#EDE6DA]"
+                          } ${isHi
                             ? "font-devanagari text-xs tracking-[0.04em]"
                             : "font-ui text-[10px] uppercase tracking-[0.22em]"
-                        }`}
+                          }`}
                       >
                         {mode === "dawn" ? t.city.dawnLabel : t.city.duskLabel}
                         {active && (
@@ -254,17 +249,15 @@ export function StorySections({ locale }: StorySectionsProps) {
                 src="/images/the-city.jpg"
                 alt="Sunrise over Maheshwar stone ghats on the Narmada river"
                 loading="lazy"
-                className={`absolute inset-0 h-full w-full object-cover transition-all duration-1000 ease-out ${
-                  cityMood === "dawn" ? "scale-100 opacity-100" : "scale-105 opacity-0"
-                }`}
+                className={`absolute inset-0 h-full w-full object-cover transition-all duration-1000 ease-out ${cityMood === "dawn" ? "scale-100 opacity-100" : "scale-105 opacity-0"
+                  }`}
               />
               <img
                 src="/images/maheshwar-dusk.png"
                 alt="Blue hour dusk over the ancient temples and stone steps of Maheshwar"
                 loading="lazy"
-                className={`absolute inset-0 h-full w-full object-cover transition-all duration-1000 ease-out ${
-                  cityMood === "dusk" ? "scale-100 opacity-100" : "scale-105 opacity-0"
-                }`}
+                className={`absolute inset-0 h-full w-full object-cover transition-all duration-1000 ease-out ${cityMood === "dusk" ? "scale-100 opacity-100" : "scale-105 opacity-0"
+                  }`}
               />
               <div
                 aria-hidden="true"
@@ -345,9 +338,8 @@ export function StorySections({ locale }: StorySectionsProps) {
                   {t.flame.highlight}
                 </p>
                 <p
-                  className={`text-sm text-[#B8A68A] ${
-                    isHi ? "font-devanagari leading-[1.65]" : "font-serif-editorial italic text-base"
-                  }`}
+                  className={`text-sm text-[#B8A68A] ${isHi ? "font-devanagari leading-[1.65]" : "font-serif-editorial italic text-base"
+                    }`}
                 >
                   {t.flame.highlightSub}
                 </p>
@@ -412,20 +404,18 @@ export function StorySections({ locale }: StorySectionsProps) {
               <RevealText key={col.label} delay={0.12 + idx * 0.1}>
                 <GoldRule className="mb-6 w-full opacity-75" delay={0.15 + idx * 0.1} />
                 <h3
-                  className={`text-[#D9A441] ${
-                    isHi
-                      ? "font-devanagari text-lg tracking-[0.04em]"
-                      : "font-cinzel text-sm tracking-[0.22em]"
-                  }`}
+                  className={`text-[#D9A441] ${isHi
+                    ? "font-devanagari text-lg tracking-[0.04em]"
+                    : "font-cinzel text-sm tracking-[0.22em]"
+                    }`}
                 >
                   {col.label}
                 </h3>
                 <p
-                  className={`mt-3.5 text-[#EDE6DA]/88 ${
-                    isHi
-                      ? "font-devanagari text-base leading-[1.8]"
-                      : "font-serif-editorial text-xl font-light leading-[1.55]"
-                  }`}
+                  className={`mt-3.5 text-[#EDE6DA]/88 ${isHi
+                    ? "font-devanagari text-base leading-[1.8]"
+                    : "font-serif-editorial text-xl font-light leading-[1.55]"
+                    }`}
                 >
                   {col.text}
                 </p>
@@ -438,20 +428,18 @@ export function StorySections({ locale }: StorySectionsProps) {
             {t.status.pillars.map((pillar, idx) => (
               <RevealText key={pillar.label} delay={0.2 + idx * 0.08}>
                 <h4
-                  className={`text-[#B8A68A] ${
-                    isHi
-                      ? "font-devanagari text-sm tracking-[0.05em]"
-                      : "font-ui text-[10px] font-medium uppercase tracking-[0.26em]"
-                  }`}
+                  className={`text-[#B8A68A] ${isHi
+                    ? "font-devanagari text-sm tracking-[0.05em]"
+                    : "font-ui text-[10px] font-medium uppercase tracking-[0.26em]"
+                    }`}
                 >
                   {pillar.label}
                 </h4>
                 <p
-                  className={`mt-2 text-[#D8CFC0]/78 ${
-                    isHi
-                      ? "font-devanagari text-[15px] leading-[1.75]"
-                      : "font-serif-editorial text-lg italic leading-[1.48]"
-                  }`}
+                  className={`mt-2 text-[#D8CFC0]/78 ${isHi
+                    ? "font-devanagari text-[15px] leading-[1.75]"
+                    : "font-serif-editorial text-lg italic leading-[1.48]"
+                    }`}
                 >
                   {pillar.text}
                 </p>

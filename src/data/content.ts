@@ -170,7 +170,7 @@ export const COPY = {
         },
         {
           label: "THE STUDIO",
-          text: "Made by Kraft Creation Production in Indore, India.",
+          text: "Made by Kraft Creation Production.",
         },
       ],
       pillars: [

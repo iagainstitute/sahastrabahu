@@ -5,6 +5,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { COPY, type Locale } from "@/data/content";
 import { CINEMA_EASE, GoldRule, RevealText } from "./MotionPrimitives";
 import { LiveAkhandDeep } from "./LiveAkhandDeep";
+import { ShivaParticleFormation } from "./ShivaParticleFormation";
 
 interface RedesignedStoryProps {
   locale: Locale;
@@ -78,11 +79,10 @@ export function RedesignedStory({ locale }: RedesignedStoryProps) {
             </RevealText>
             <RevealText delay={0.28}>
               <p
-                className={`mt-5 border-l border-[#D9A441]/55 pl-4 text-[#EDE6DA]/82 ${
-                  isHi
-                    ? "font-devanagari text-base leading-[1.75]"
-                    : "font-serif-editorial text-lg italic leading-[1.5]"
-                }`}
+                className={`mt-5 border-l border-[#D9A441]/55 pl-4 text-[#EDE6DA]/82 ${isHi
+                  ? "font-devanagari text-base leading-[1.75]"
+                  : "font-serif-editorial text-lg italic leading-[1.5]"
+                  }`}
               >
                 {t.city.epigraph}
               </p>
@@ -104,7 +104,7 @@ export function RedesignedStory({ locale }: RedesignedStoryProps) {
               className="relative aspect-[16/9] w-full"
             >
               <motion.img
-                src="/images/cliff-ledge-original.webp"
+                src="/images/status-narmada.jpg"
                 alt="Glowing mossy rock ledge overhanging into darkness"
                 loading="lazy"
                 animate={{ y: [0, -7, 0] }}
@@ -171,9 +171,8 @@ export function RedesignedStory({ locale }: RedesignedStoryProps) {
                   {t.flame.highlight}
                 </p>
                 <p
-                  className={`text-sm text-[#B8A68A] ${
-                    isHi ? "font-devanagari leading-[1.65]" : "font-serif-editorial italic text-base"
-                  }`}
+                  className={`text-sm text-[#B8A68A] ${isHi ? "font-devanagari leading-[1.65]" : "font-serif-editorial italic text-base"
+                    }`}
                 >
                   {t.flame.highlightSub}
                 </p>
@@ -251,11 +250,10 @@ export function RedesignedStory({ locale }: RedesignedStoryProps) {
               </RevealText>
               <RevealText delay={0.28}>
                 <p
-                  className={`mt-5 text-[#B8A68A] ${
-                    isHi
-                      ? "font-devanagari text-base leading-[1.75]"
-                      : "font-serif-editorial text-lg italic leading-[1.5]"
-                  }`}
+                  className={`mt-5 text-[#B8A68A] ${isHi
+                    ? "font-devanagari text-base leading-[1.75]"
+                    : "font-serif-editorial text-lg italic leading-[1.5]"
+                    }`}
                 >
                   {t.wheel.question}
                 </p>
@@ -276,36 +274,7 @@ export function RedesignedStory({ locale }: RedesignedStoryProps) {
             </div>
 
             <div className="order-1 lg:order-2 lg:col-span-7">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: "some" }}
-                transition={{ duration: 1.0, ease: CINEMA_EASE }}
-                className="group relative aspect-[1376/768] overflow-hidden bg-[#070605]"
-              >
-                <img
-                  src="/images/the-wheel-closed.jpg"
-                  alt="Sahastrabahu standing calm in the Narmada — a thousand arms united into one wheel"
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.03]"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_44%,rgba(8,7,6,0.74)_90%,#080706_100%)]"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 border border-[#D9A441]/14"
-                />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute left-3 top-3 h-4 w-4 border-l border-t border-[#D9A441]/55"
-                />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute bottom-3 right-3 h-4 w-4 border-b border-r border-[#D9A441]/55"
-                />
-              </motion.div>
+              <ShivaParticleFormation locale={locale} />
             </div>
           </div>
         </div>
@@ -361,20 +330,18 @@ export function RedesignedStory({ locale }: RedesignedStoryProps) {
               <RevealText key={col.label} delay={0.12 + idx * 0.1}>
                 <GoldRule className="mb-5 w-full opacity-75 sm:mb-6" delay={0.15 + idx * 0.1} />
                 <h3
-                  className={`text-[#D9A441] ${
-                    isHi
-                      ? "font-devanagari text-lg tracking-[0.04em]"
-                      : "font-cinzel text-sm tracking-[0.22em]"
-                  }`}
+                  className={`text-[#D9A441] ${isHi
+                    ? "font-devanagari text-lg tracking-[0.04em]"
+                    : "font-cinzel text-sm tracking-[0.22em]"
+                    }`}
                 >
                   {col.label}
                 </h3>
                 <p
-                  className={`mt-3 text-[#EDE6DA]/88 sm:mt-3.5 ${
-                    isHi
-                      ? "font-devanagari text-base leading-[1.8]"
-                      : "font-serif-editorial text-xl font-light leading-[1.55]"
-                  }`}
+                  className={`mt-3 text-[#EDE6DA]/88 sm:mt-3.5 ${isHi
+                    ? "font-devanagari text-base leading-[1.8]"
+                    : "font-serif-editorial text-xl font-light leading-[1.55]"
+                    }`}
                 >
                   {col.text}
                 </p>
@@ -386,20 +353,18 @@ export function RedesignedStory({ locale }: RedesignedStoryProps) {
             {t.status.pillars.map((pillar, idx) => (
               <RevealText key={pillar.label} delay={0.2 + idx * 0.08}>
                 <h4
-                  className={`text-[#B8A68A] ${
-                    isHi
-                      ? "font-devanagari text-sm tracking-[0.05em]"
-                      : "font-ui text-[10px] font-medium uppercase tracking-[0.26em]"
-                  }`}
+                  className={`text-[#B8A68A] ${isHi
+                    ? "font-devanagari text-sm tracking-[0.05em]"
+                    : "font-ui text-[10px] font-medium uppercase tracking-[0.26em]"
+                    }`}
                 >
                   {pillar.label}
                 </h4>
                 <p
-                  className={`mt-2 text-[#D8CFC0]/78 ${
-                    isHi
-                      ? "font-devanagari text-[15px] leading-[1.75]"
-                      : "font-serif-editorial text-lg italic leading-[1.48]"
-                  }`}
+                  className={`mt-2 text-[#D8CFC0]/78 ${isHi
+                    ? "font-devanagari text-[15px] leading-[1.75]"
+                    : "font-serif-editorial text-lg italic leading-[1.48]"
+                    }`}
                 >
                   {pillar.text}
                 </p>

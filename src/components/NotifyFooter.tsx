@@ -82,7 +82,7 @@ export function NotifyFooter({ locale, emailInputRef }: NotifyFooterProps) {
         <EmberCanvas density="section" className="absolute inset-0 h-full w-full opacity-75" />
 
         {/* Full-bleed edge-to-edge connection artwork nestled tightly beneath Status */}
-        <motion.div
+        {/* <motion.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: "some" }}
@@ -95,7 +95,7 @@ export function NotifyFooter({ locale, emailInputRef }: NotifyFooterProps) {
             loading="lazy"
             className="block h-auto w-full select-none object-cover object-center"
           />
-        </motion.div>
+        </motion.div> */}
 
         <div className="relative z-10 mx-auto max-w-4xl px-5 text-center sm:px-8">
           <RevealText>
@@ -139,7 +139,7 @@ export function NotifyFooter({ locale, emailInputRef }: NotifyFooterProps) {
           </RevealText>
 
           {/* Social row */}
-          <RevealText delay={0.36}>
+          {/* <RevealText delay={0.36}>
             <div className="mt-9 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 border-t border-[#D9A441]/15 pt-6 sm:mt-14 sm:pt-7">
               <span
                 className={`text-[#B8A68A]/80 ${isHi
@@ -172,7 +172,7 @@ export function NotifyFooter({ locale, emailInputRef }: NotifyFooterProps) {
                 ))}
               </div>
             </div>
-          </RevealText>
+          </RevealText> */}
         </div>
       </section>
 

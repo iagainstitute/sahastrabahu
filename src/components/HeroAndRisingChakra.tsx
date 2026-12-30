@@ -18,6 +18,7 @@ import {
 import { ArrowDown } from "lucide-react";
 import { COPY, type Locale } from "@/data/content";
 import { EmberCanvas } from "./EmberCanvas";
+import { ChakraSparkRing } from "./ChakraSparkRing";
 import { CINEMA_EASE, GoldRule, RevealText } from "./MotionPrimitives";
 
 interface HeroAndRisingChakraProps {
@@ -254,11 +255,11 @@ export function HeroAndRisingChakra({
             className="pointer-events-none absolute inset-[-22%] rounded-full bg-[radial-gradient(circle,rgba(255,214,122,0.34)_0%,rgba(217,164,65,0.12)_42%,transparent_72%)] will-change-[opacity]"
           />
 
-          {/* Theatrical one-time mount awakening (completely decoupled from scroll transform) */}
+          {/* Theatrical one-time mount convergence: outside -> inside (decoupled from scroll transform) */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.48, rotate: -72 }}
+            initial={{ opacity: 0, scale: 1.92, rotate: 68 }}
             animate={{ opacity: 1, scale: 1, rotate: 0 }}
-            transition={{ duration: 1.55, delay: 0.32, ease: CINEMA_EASE }}
+            transition={{ duration: 1.65, delay: 0.12, ease: CINEMA_EASE }}
             className="flex h-full w-full items-center justify-center will-change-transform"
           >
             <motion.div
@@ -336,12 +337,12 @@ export function HeroAndRisingChakra({
           className="pointer-events-none absolute inset-x-0 top-[14svh] z-[12] flex items-center justify-center sm:top-[13svh] lg:top-[10svh] will-change-transform"
         >
           <div className="relative flex h-[300px] w-[300px] items-center justify-center sm:h-[410px] sm:w-[410px] lg:h-[470px] lg:w-[470px] xl:h-[510px] xl:w-[510px]">
-            {/* Ring 1: Outer precision astrolabe ring drawing smoothly clockwise */}
+            {/* Ring 1: Outer precision astrolabe ring converging smoothly inward */}
             <motion.svg
               viewBox="0 0 500 500"
-              initial={{ opacity: 0, rotate: -36, scale: 0.86 }}
+              initial={{ opacity: 0, rotate: 28, scale: 1.24 }}
               animate={{ opacity: 0.9, rotate: 0, scale: 1 }}
-              transition={{ duration: 1.7, delay: 0.1, ease: CINEMA_EASE }}
+              transition={{ duration: 1.7, delay: 0.08, ease: CINEMA_EASE }}
               className="pointer-events-none absolute inset-0 h-full w-full will-change-transform"
             >
               <g className="origin-center animate-slow-spin">
@@ -394,12 +395,12 @@ export function HeroAndRisingChakra({
               </g>
             </motion.svg>
 
-            {/* Ring 2: 24 sacred lotus-blade spokes blooming outward & counter-rotating forever */}
+            {/* Ring 2: 24 sacred lotus-blade spokes sweeping inward & counter-rotating forever */}
             <motion.svg
               viewBox="0 0 500 500"
-              initial={{ opacity: 0, scale: 0.48, rotate: 40 }}
+              initial={{ opacity: 0, scale: 1.38, rotate: -34 }}
               animate={{ opacity: 0.72, scale: 1, rotate: 0 }}
-              transition={{ duration: 1.9, delay: 0.25, ease: CINEMA_EASE }}
+              transition={{ duration: 1.85, delay: 0.18, ease: CINEMA_EASE }}
               className="pointer-events-none absolute inset-[6%] h-[88%] w-[88%] will-change-transform"
             >
               <g className="origin-center animate-slow-spin-reverse">
@@ -434,12 +435,12 @@ export function HeroAndRisingChakra({
               </g>
             </motion.svg>
 
-            {/* Ring 3: Delicate inner golden hairline arc drawing right around the Chakra */}
+            {/* Ring 3: Delicate inner golden hairline arc converging right around the Chakra */}
             <motion.svg
               viewBox="0 0 500 500"
-              initial={{ opacity: 0, scale: 0.72 }}
+              initial={{ opacity: 0, scale: 1.28 }}
               animate={{ opacity: 0.8, scale: 1 }}
-              transition={{ duration: 1.5, delay: 0.45, ease: CINEMA_EASE }}
+              transition={{ duration: 1.5, delay: 0.28, ease: CINEMA_EASE }}
               className="pointer-events-none absolute inset-[14%] h-[72%] w-[72%] will-change-transform"
             >
               <motion.circle
@@ -483,106 +484,99 @@ export function HeroAndRisingChakra({
           className="pointer-events-none absolute inset-x-0 bottom-[-14svh] z-[17] h-[30svh] bg-gradient-to-b from-transparent via-[#0B0A09] to-transparent"
         />
 
-        {/* Hero Typography Lockup */}
+        {/* Hero Typography Lockup — every line & button rises smoothly from below */}
         <motion.div
           style={{ opacity: heroTextOpacity, y: heroTextY }}
           className="relative z-20 mx-auto flex w-full max-w-3xl flex-col items-center px-5 pb-9 text-center will-change-transform sm:px-8 sm:pb-12 lg:pb-11"
         >
           <motion.p
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.5, ease: CINEMA_EASE }}
-            className={`text-[#B8A68A] ${
-              isHi
-                ? "font-devanagari text-xs tracking-[0.06em] sm:text-sm"
-                : "font-ui text-[9px] font-light uppercase tracking-[0.34em] sm:text-[11px]"
-            }`}
+            transition={{ duration: 0.85, delay: 0.38, ease: CINEMA_EASE }}
+            className={`text-[#B8A68A] ${isHi
+              ? "font-devanagari text-xs tracking-[0.06em] sm:text-sm"
+              : "font-ui text-[9px] font-light uppercase tracking-[0.34em] sm:text-[11px]"
+              }`}
           >
             {t.hero.eyebrow}
           </motion.p>
 
           <motion.h1
             key={locale}
-            initial={{ opacity: 0, y: 12, letterSpacing: isHi ? "0em" : "0.24em" }}
+            initial={{ opacity: 0, y: 48, letterSpacing: isHi ? "0em" : "0.22em" }}
             animate={{
               opacity: 1,
               y: 0,
               letterSpacing: isHi ? "0em" : "0.18em",
             }}
-            transition={{ duration: 0.75, delay: 0.15, ease: CINEMA_EASE }}
-            className={`mt-2 whitespace-nowrap text-[#EDE6DA] ${
-              isHi
-                ? "font-devanagari text-[clamp(2.85rem,10vw,5.4rem)] font-normal leading-[1.08]"
-                : "font-cinzel text-[clamp(1.85rem,4.9vw,4.35rem)] font-medium leading-[1.05]"
-            }`}
+            transition={{ duration: 0.9, delay: 0.5, ease: CINEMA_EASE }}
+            className={`mt-2 whitespace-nowrap text-[#EDE6DA] ${isHi
+              ? "font-devanagari text-[clamp(2.85rem,10vw,5.4rem)] font-normal leading-[1.08]"
+              : "font-cinzel text-[clamp(1.85rem,4.9vw,4.35rem)] font-medium leading-[1.05]"
+              }`}
           >
             {t.hero.title}
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 44 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, delay: 0.85, ease: CINEMA_EASE }}
-            className={`mt-1.5 text-[#D9A441] ${
-              isHi
-                ? "font-cinzel text-xs tracking-[0.38em] sm:text-sm"
-                : "font-devanagari text-xl tracking-[0.08em] sm:text-3xl"
-            }`}
+            transition={{ duration: 0.85, delay: 0.66, ease: CINEMA_EASE }}
+            className={`mt-1.5 text-[#D9A441] ${isHi
+              ? "font-cinzel text-xs tracking-[0.38em] sm:text-sm"
+              : "font-devanagari text-xl tracking-[0.08em] sm:text-3xl"
+              }`}
           >
             {t.hero.devanagari}
           </motion.p>
 
           <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.85, delay: 1.0, ease: CINEMA_EASE }}
-            className={`mt-3 max-w-xl text-[#EDE6DA]/92 ${
-              isHi
-                ? "font-devanagari text-base leading-[1.65] sm:text-lg"
-                : "font-serif-editorial text-lg font-light italic leading-[1.42] sm:text-2xl"
-            }`}
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.85, delay: 0.8, ease: CINEMA_EASE }}
+            className={`mt-3 max-w-xl text-[#EDE6DA]/92 ${isHi
+              ? "font-devanagari text-base leading-[1.65] sm:text-lg"
+              : "font-serif-editorial text-lg font-light italic leading-[1.42] sm:text-2xl"
+              }`}
           >
             {t.hero.tagline}
           </motion.p>
 
           <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.85, delay: 1.15, ease: CINEMA_EASE }}
-            className={`mt-2 text-[#B8A68A] ${
-              isHi
-                ? "font-devanagari text-[11px] tracking-[0.06em]"
-                : "font-ui text-[9px] font-light uppercase tracking-[0.16em] sm:text-[10px] sm:tracking-[0.26em]"
-            }`}
+            initial={{ opacity: 0, y: 36 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.82, delay: 0.94, ease: CINEMA_EASE }}
+            className={`mt-2 text-[#B8A68A] ${isHi
+              ? "font-devanagari text-[11px] tracking-[0.06em]"
+              : "font-ui text-[9px] font-light uppercase tracking-[0.16em] sm:text-[10px] sm:tracking-[0.26em]"
+              }`}
           >
             {t.hero.meta}
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 42 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1.28, ease: CINEMA_EASE }}
+            transition={{ duration: 0.88, delay: 1.08, ease: CINEMA_EASE }}
             className="mt-5 flex flex-wrap items-center justify-center gap-3 sm:mt-6 sm:gap-4"
           >
             <button
               type="button"
               onClick={onNotifyClick}
-              className={`cursor-pointer bg-[#D9A441] px-6 py-3 text-[#0B0A09] shadow-[0_14px_40px_rgba(217,164,65,0.22)] transition-all duration-300 hover:bg-[#F2C464] active:scale-[0.98] sm:px-7 sm:py-3.5 ${
-                isHi
-                  ? "font-devanagari text-sm tracking-[0.05em]"
-                  : "font-ui text-[10px] font-semibold uppercase tracking-[0.24em] sm:text-[11px]"
-              }`}
+              className={`cursor-pointer bg-[#D9A441] px-6 py-3 text-[#0B0A09] shadow-[0_14px_40px_rgba(217,164,65,0.22)] transition-all duration-300 hover:bg-[#F2C464] active:scale-[0.98] sm:px-7 sm:py-3.5 ${isHi
+                ? "font-devanagari text-sm tracking-[0.05em]"
+                : "font-ui text-[10px] font-semibold uppercase tracking-[0.24em] sm:text-[11px]"
+                }`}
             >
               {t.notifyCta}
             </button>
 
             <a
               href="#king"
-              className={`group inline-flex items-center gap-2 border border-[#D9A441]/38 bg-[#060504]/55 px-5 py-3 text-[#EDE6DA] backdrop-blur-sm transition-all duration-300 hover:border-[#D9A441] hover:text-[#D9A441] sm:px-6 sm:py-3.5 ${
-                isHi
-                  ? "font-devanagari text-sm tracking-[0.04em]"
-                  : "font-ui text-[10px] font-light uppercase tracking-[0.2em] sm:text-[11px]"
-              }`}
+              className={`group inline-flex items-center gap-2 border border-[#D9A441]/38 bg-[#060504]/55 px-5 py-3 text-[#EDE6DA] backdrop-blur-sm transition-all duration-300 hover:border-[#D9A441] hover:text-[#D9A441] sm:px-6 sm:py-3.5 ${isHi
+                ? "font-devanagari text-sm tracking-[0.04em]"
+                : "font-ui text-[10px] font-light uppercase tracking-[0.2em] sm:text-[11px]"
+                }`}
             >
               <span>{t.hero.explore}</span>
               <ArrowDown className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-y-0.5" />
@@ -661,6 +655,9 @@ export function HeroAndRisingChakra({
                 ))}
               </svg>
 
+              {/* Subtle Doctor-Strange-style golden spark roll igniting once the Chakra seats here */}
+              <ChakraSparkRing scrollProgress={heroScroll} />
+
               {/* Target socket measuring exact center/size for the single traveling Chakra (pre-hydration fallback only) */}
               <div
                 ref={bezelSocketRef}
@@ -679,11 +676,10 @@ export function HeroAndRisingChakra({
             <RevealText delay={0.18} className="mt-4 text-center">
               <p className="font-devanagari text-lg text-[#D9A441]">सुदर्शन चक्र</p>
               <p
-                className={`mt-0.5 text-[#B8A68A]/75 ${
-                  isHi
-                    ? "font-devanagari text-xs"
-                    : "font-ui text-[10px] font-light uppercase tracking-[0.26em]"
-                }`}
+                className={`mt-0.5 text-[#B8A68A]/75 ${isHi
+                  ? "font-devanagari text-xs"
+                  : "font-ui text-[10px] font-light uppercase tracking-[0.26em]"
+                  }`}
               >
                 {isHi ? "न्याय की धुरी" : "The Cosmic Axis · Turning Forever"}
               </p>
@@ -708,11 +704,10 @@ export function HeroAndRisingChakra({
             </RevealText>
             <RevealText delay={0.28}>
               <p
-                className={`mt-5 border-l border-[#D9A441]/55 pl-4 text-[#EDE6DA]/82 ${
-                  isHi
-                    ? "font-devanagari text-base leading-[1.75]"
-                    : "font-serif-editorial text-lg italic leading-[1.5]"
-                }`}
+                className={`mt-5 border-l border-[#D9A441]/55 pl-4 text-[#EDE6DA]/82 ${isHi
+                  ? "font-devanagari text-base leading-[1.75]"
+                  : "font-serif-editorial text-lg italic leading-[1.5]"
+                  }`}
               >
                 {t.king.epigraph}
               </p>
@@ -721,7 +716,7 @@ export function HeroAndRisingChakra({
             <RevealText delay={0.34} className="mt-7">
               <div className="relative aspect-[16/9] max-w-md overflow-hidden bg-[#070605]">
                 <img
-                  src="/images/the-king.jpg"
+                  src="/images/the-wheel.jpg"
                   alt="Kartavirya Arjuna seated on the throne of Mahishmati"
                   loading="lazy"
                   className="h-full w-full object-cover object-[center_20%]"

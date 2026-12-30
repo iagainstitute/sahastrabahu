@@ -29,7 +29,7 @@ interface LiveAkhandDeepProps {
   alt: string;
 }
 
-// Exact pixel-measured brass cotton wick inside the-flame.jpg (800x450, 16:9)
+// Exact pixel-measured brass cotton wick inside the-flame-clean.jpg (1280x720, 16:9)
 const WICK_X = 0.6394;
 const WICK_Y = 0.4689;
 
@@ -178,25 +178,6 @@ export function LiveAkhandDeep({ alt }: LiveAkhandDeepProps) {
         const tipY = wy - fH;
 
         ctx.clearRect(0, 0, width, height);
-
-        // 0. Softly mask ONLY the static photographed white flame core above the brass dish
-        ctx.save();
-        const maskCx = wx + width * 0.0005;
-        const maskCy = wy - height * 0.07;
-        const maskRx = width * 0.0135;
-        const maskRy = height * 0.068;
-        ctx.translate(maskCx, maskCy);
-        ctx.scale(1, maskRy / maskRx);
-        const eraseGrad = ctx.createRadialGradient(0, 0, 0, 0, 0, maskRx);
-        eraseGrad.addColorStop(0, "rgba(22, 13, 5, 0.92)");
-        eraseGrad.addColorStop(0.55, "rgba(20, 11, 4, 0.82)");
-        eraseGrad.addColorStop(0.85, "rgba(18, 10, 3, 0.35)");
-        eraseGrad.addColorStop(1, "rgba(18, 10, 3, 0)");
-        ctx.fillStyle = eraseGrad;
-        ctx.beginPath();
-        ctx.arc(0, 0, maskRx, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
 
         // 1. Dynamic real firelight bounce on the Shiva Lingam & carved stone pillar
         ctx.save();
@@ -371,7 +352,7 @@ export function LiveAkhandDeep({ alt }: LiveAkhandDeepProps) {
   return (
     <div className="group relative aspect-[16/9] w-full overflow-hidden bg-[#070605]">
       <img
-        src="/images/the-flame.jpg"
+        src="/images/the-flame-clean.jpg"
         alt={alt}
         loading="lazy"
         className="h-full w-full object-cover"

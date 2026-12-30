@@ -686,11 +686,12 @@ export function ParchmentGlobeDispatch({
     }
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (phase !== "idle") return;
 
     const cleaned = email.trim();
+    const cleanedNote = note.trim();
     if (!cleaned) {
       setError(t.notify.errorEmpty);
       return;
@@ -703,37 +704,79 @@ export function ParchmentGlobeDispatch({
     setError(null);
     userSpunInDeliveredRef.current = false;
     velRef.current = { vx: 0, vy: 0 };
-    saveEmailLocally(cleaned);
-    setLastSentEmail(cleaned);
-    setLastSentMessage(note.trim());
 
     timersRef.current.forEach((id) => window.clearTimeout(id));
     timersRef.current = [];
 
+    const mailPromise = fetch("/api/notify", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: cleaned, note: cleanedNote, locale }),
+    })
+      .then(async (res) => {
+        const data = await res.json().catch(() => ({}));
+        return { ok: res.ok && data?.ok !== false, error: typeof data?.error === "string" ? data.error : "" };
+      })
+      .catch(() => ({
+        ok: false,
+        error: isHi
+          ? "नेटवर्क त्रुटि। कृपया पुनः प्रयास करें।"
+          : "Network error. Please try again.",
+      }));
+
     if (reducedMotionRef.current) {
+      setPhase("folding");
+      const result = await mailPromise;
+      if (!result.ok) {
+        setPhase("idle");
+        setError(result.error || (isHi ? "संदेश भेजा नहीं जा सका।" : "Could not send message. Please try again."));
+        return;
+      }
+      saveEmailLocally(cleaned);
+      setLastSentEmail(cleaned);
+      setLastSentMessage(cleanedNote);
       rotRef.current = [...TARGET_ROTATION];
       deliveredAtRef.current = performance.now();
       setPhase("delivered");
       return;
     }
 
-    // Step 1: Fold the ancient parchment scroll into a sealed dart
+    // Step 1: Immediately fold the ancient parchment scroll while sending mail in parallel
     setPhase("folding");
 
-    // Step 2: Launch into 3D orbital flight while rotating globe to Maheshwar
-    const t1 = window.setTimeout(() => {
-      flightFromRotRef.current = [...rotRef.current];
-      flightStartRef.current = performance.now();
-      setPhase("flying");
-    }, FOLD_MS);
+    const animationDone = new Promise<void>((resolve) => {
+      const t1 = window.setTimeout(() => {
+        flightFromRotRef.current = [...rotRef.current];
+        flightStartRef.current = performance.now();
+        setPhase("flying");
+      }, FOLD_MS);
+
+      const t2 = window.setTimeout(() => {
+        resolve();
+      }, FOLD_MS + FLY_MS);
+
+      timersRef.current = [t1, t2];
+    });
+
+    const [result] = await Promise.all([mailPromise, animationDone]);
+
+    if (!result.ok) {
+      timersRef.current.forEach((id) => window.clearTimeout(id));
+      timersRef.current = [];
+      setPhase("idle");
+      setError(
+        result.error ||
+          (isHi ? "संदेश भेजा नहीं जा सका। कृपया पुनः प्रयास करें।" : "Could not send your message. Please try again.")
+      );
+      return;
+    }
 
     // Step 3: Land on Maheshwar + awaken Lord Shiva's distant blessing apparition
-    const t2 = window.setTimeout(() => {
-      deliveredAtRef.current = performance.now();
-      setPhase("delivered");
-    }, FOLD_MS + FLY_MS);
-
-    timersRef.current = [t1, t2];
+    saveEmailLocally(cleaned);
+    setLastSentEmail(cleaned);
+    setLastSentMessage(cleanedNote);
+    deliveredAtRef.current = performance.now();
+    setPhase("delivered");
   };
 
   const handleReset = useCallback(() => {
