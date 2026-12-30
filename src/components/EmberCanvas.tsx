@@ -19,17 +19,39 @@ interface EmberCanvasProps {
   density?: "hero" | "section";
 }
 
+// Pre-bake a single soft golden glow sprite once so draw() never allocates gradients per frame
+function createEmberSprite(): HTMLCanvasElement {
+  const size = 64;
+  const off = document.createElement("canvas");
+  off.width = size;
+  off.height = size;
+  const octx = off.getContext("2d");
+  if (octx) {
+    const half = size / 2;
+    const g = octx.createRadialGradient(half, half, 0, half, half, half);
+    g.addColorStop(0, "rgba(255, 224, 146, 1)");
+    g.addColorStop(0.28, "rgba(246, 198, 102, 0.72)");
+    g.addColorStop(0.58, "rgba(217, 152, 48, 0.22)");
+    g.addColorStop(1, "rgba(217, 152, 48, 0)");
+    octx.fillStyle = g;
+    octx.fillRect(0, 0, size, size);
+  }
+  return off;
+}
+
 export function EmberCanvas({ className = "", density = "hero" }: EmberCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
 
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (mq.matches) return;
+
+    const sprite = createEmberSprite();
 
     let raf = 0;
     let width = 0;
@@ -39,7 +61,7 @@ export function EmberCanvas({ className = "", density = "hero" }: EmberCanvasPro
 
     const isMobile = window.innerWidth < 768;
     const count =
-      density === "hero" ? (isMobile ? 18 : 38) : isMobile ? 12 : 24;
+      density === "hero" ? (isMobile ? 16 : 32) : isMobile ? 10 : 20;
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -53,11 +75,11 @@ export function EmberCanvas({ className = "", density = "hero" }: EmberCanvasPro
 
     const spawn = (randomY = false): Particle => ({
       x: Math.random() * width,
-      y: randomY ? Math.random() * height : height + Math.random() * 40,
-      r: 0.7 + Math.random() * 1.9,
-      vy: 11 + Math.random() * 24,
-      vx: (Math.random() - 0.5) * 10,
-      alpha: 0.18 + Math.random() * 0.55,
+      y: randomY ? Math.random() * height : height + Math.random() * 32,
+      r: 0.75 + Math.random() * 1.85,
+      vy: 12 + Math.random() * 22,
+      vx: (Math.random() - 0.5) * 9,
+      alpha: 0.2 + Math.random() * 0.52,
       phase: Math.random() * Math.PI * 2,
       life: randomY ? Math.random() * 8 : 0,
       maxLife: 6 + Math.random() * 8,
@@ -75,8 +97,7 @@ export function EmberCanvas({ className = "", density = "hero" }: EmberCanvasPro
     observer.observe(canvas);
 
     const onVisibility = () => {
-      if (document.hidden) isVisible = false;
-      else isVisible = true;
+      isVisible = !document.hidden;
     };
     document.addEventListener("visibilitychange", onVisibility);
     window.addEventListener("resize", resize, { passive: true });
@@ -91,29 +112,23 @@ export function EmberCanvas({ className = "", density = "hero" }: EmberCanvasPro
           const p = particles[i];
           p.life += dt;
           p.y -= p.vy * dt;
-          p.x += (p.vx + Math.sin(now * 0.0007 + p.phase) * 7) * dt;
-
-          const progress = p.life / p.maxLife;
-          const fadeIn = Math.min(1, progress * 4.5);
-          const fadeOut = Math.max(0, 1 - Math.max(0, progress - 0.65) / 0.35);
-          const flicker = 0.75 + 0.25 * Math.sin(now * 0.004 + p.phase * 3);
-          const a = p.alpha * fadeIn * fadeOut * flicker;
+          p.x += (p.vx + Math.sin(now * 0.0007 + p.phase) * 6.5) * dt;
 
           if (p.y < -20 || p.life >= p.maxLife) {
             particles[i] = spawn(false);
             continue;
           }
 
-          const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3.6);
-          g.addColorStop(0, `rgba(246, 206, 118, ${a})`);
-          g.addColorStop(0.45, `rgba(217, 164, 65, ${a * 0.45})`);
-          g.addColorStop(1, "rgba(217, 164, 65, 0)");
+          const progress = p.life / p.maxLife;
+          const fadeIn = Math.min(1, progress * 4.5);
+          const fadeOut = Math.max(0, 1 - Math.max(0, progress - 0.65) / 0.35);
+          const flicker = 0.78 + 0.22 * Math.sin(now * 0.004 + p.phase * 3);
+          const drawSize = p.r * 7.2;
 
-          ctx.fillStyle = g;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r * 3.6, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.globalAlpha = p.alpha * fadeIn * fadeOut * flicker;
+          ctx.drawImage(sprite, p.x - drawSize * 0.5, p.y - drawSize * 0.5, drawSize, drawSize);
         }
+        ctx.globalAlpha = 1;
       }
 
       raf = requestAnimationFrame(draw);

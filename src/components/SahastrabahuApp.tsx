@@ -4,7 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { MotionConfig } from "framer-motion";
 import type { Locale } from "@/data/content";
 import { Header } from "./Header";
-import { SahastrabahuCinemaJourney } from "./SahastrabahuCinemaJourney";
+import { HeroAndRisingChakra } from "./HeroAndRisingChakra";
+import { RedesignedStory } from "./RedesignedStory";
 import { NotifyFooter } from "./NotifyFooter";
 
 export function SahastrabahuApp() {
@@ -47,12 +48,6 @@ export function SahastrabahuApp() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen w-full bg-[#0B0A09] text-[#D8CFC0]">
-        {/* Persistent whisper-quiet 35mm cinema film grain */}
-        <div
-          aria-hidden="true"
-          className="film-grain pointer-events-none fixed inset-0 z-[60] opacity-[0.032]"
-        />
-
         <Header
           locale={locale}
           onLocaleChange={handleLocaleChange}
@@ -60,7 +55,8 @@ export function SahastrabahuApp() {
         />
 
         <main>
-          <SahastrabahuCinemaJourney locale={locale} onNotifyClick={handleNotifyClick} />
+          <HeroAndRisingChakra locale={locale} onNotifyClick={handleNotifyClick} />
+          <RedesignedStory locale={locale} />
           <NotifyFooter locale={locale} emailInputRef={emailInputRef} />
         </main>
       </div>

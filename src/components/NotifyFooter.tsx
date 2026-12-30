@@ -63,7 +63,7 @@ export function NotifyFooter({ locale, emailInputRef }: NotifyFooterProps) {
       {/* VI — COMING SOON */}
       <section
         id="notify"
-        className="relative overflow-hidden bg-[#070605] pb-12 pt-11 sm:py-28 lg:py-40"
+        className="relative overflow-x-clip bg-[#070605] pb-12 pt-0 sm:pb-24 sm:pt-0 lg:pb-32 lg:pt-0"
       >
         <img
           src="/images/notify-diyas.jpg"
@@ -81,14 +81,29 @@ export function NotifyFooter({ locale, emailInputRef }: NotifyFooterProps) {
         />
         <EmberCanvas density="section" className="absolute inset-0 h-full w-full opacity-75" />
 
+        {/* Full-bleed edge-to-edge connection artwork nestled tightly beneath Status */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 1.0, ease: CINEMA_EASE }}
+          className="pointer-events-none relative z-10 -mt-2 -mb-2 w-full sm:-mt-8 sm:-mb-8 lg:-mt-14 lg:-mb-12"
+        >
+          <img
+            src="/images/connection.webp"
+            alt="Two mossy flowering hands reaching out across darkness, joined by glowing threads of light"
+            loading="lazy"
+            className="block h-auto w-full select-none object-cover object-center"
+          />
+        </motion.div>
+
         <div className="relative z-10 mx-auto max-w-4xl px-5 text-center sm:px-8">
           <RevealText>
             <p
-              className={`text-[#D9A441] ${
-                isHi
-                  ? "font-devanagari text-sm tracking-[0.06em]"
-                  : "font-ui text-[11px] font-medium uppercase tracking-[0.3em]"
-              }`}
+              className={`text-[#D9A441] ${isHi
+                ? "font-devanagari text-sm tracking-[0.06em]"
+                : "font-ui text-[11px] font-medium uppercase tracking-[0.3em]"
+                }`}
             >
               {t.notify.eyebrow}
             </p>
@@ -96,11 +111,10 @@ export function NotifyFooter({ locale, emailInputRef }: NotifyFooterProps) {
 
           <RevealText delay={0.1}>
             <h2
-              className={`mt-4 text-balance text-[#EDE6DA] ${
-                isHi
-                  ? "font-devanagari text-[clamp(2rem,5vw,3.35rem)] leading-[1.22]"
-                  : "font-cinzel text-[clamp(1.85rem,4.1vw,3.25rem)] uppercase tracking-[0.08em] leading-[1.16]"
-              }`}
+              className={`mt-4 text-balance text-[#EDE6DA] ${isHi
+                ? "font-devanagari text-[clamp(2rem,5vw,3.35rem)] leading-[1.22]"
+                : "font-cinzel text-[clamp(1.85rem,4.1vw,3.25rem)] uppercase tracking-[0.08em] leading-[1.16]"
+                }`}
             >
               {t.notify.heading}
             </h2>
@@ -110,11 +124,10 @@ export function NotifyFooter({ locale, emailInputRef }: NotifyFooterProps) {
 
           <RevealText delay={0.2}>
             <p
-              className={`mx-auto max-w-xl text-[#D8CFC0] ${
-                isHi
-                  ? "font-devanagari text-base leading-[1.85] sm:text-lg"
-                  : "font-serif-editorial text-xl font-light leading-[1.6] sm:text-[1.35rem]"
-              }`}
+              className={`mx-auto max-w-xl text-[#D8CFC0] ${isHi
+                ? "font-devanagari text-base leading-[1.85] sm:text-lg"
+                : "font-serif-editorial text-xl font-light leading-[1.6] sm:text-[1.35rem]"
+                }`}
             >
               {t.notify.body}
             </p>
@@ -129,11 +142,10 @@ export function NotifyFooter({ locale, emailInputRef }: NotifyFooterProps) {
           <RevealText delay={0.36}>
             <div className="mt-9 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 border-t border-[#D9A441]/15 pt-6 sm:mt-14 sm:pt-7">
               <span
-                className={`text-[#B8A68A]/80 ${
-                  isHi
-                    ? "font-devanagari text-xs tracking-[0.05em]"
-                    : "font-ui text-[10px] font-light uppercase tracking-[0.24em]"
-                }`}
+                className={`text-[#B8A68A]/80 ${isHi
+                  ? "font-devanagari text-xs tracking-[0.05em]"
+                  : "font-ui text-[10px] font-light uppercase tracking-[0.24em]"
+                  }`}
               >
                 {t.notify.followLabel}
               </span>
@@ -181,39 +193,35 @@ export function NotifyFooter({ locale, emailInputRef }: NotifyFooterProps) {
             {/* Left — Production Identity */}
             <div className="flex flex-col items-center md:items-start">
               <p
-                className={`text-[#EDE6DA] ${
-                  isHi
-                    ? "font-devanagari text-2xl tracking-[0.04em]"
-                    : "font-cinzel text-lg tracking-[0.26em] sm:text-xl"
-                }`}
+                className={`text-[#EDE6DA] ${isHi
+                  ? "font-devanagari text-2xl tracking-[0.04em]"
+                  : "font-cinzel text-lg tracking-[0.26em] sm:text-xl"
+                  }`}
               >
                 {t.footer.wordmark}
               </p>
               <p
-                className={`mt-2 text-[#B8A68A] ${
-                  isHi
-                    ? "font-devanagari text-xs tracking-[0.06em]"
-                    : "font-ui text-[10px] font-light uppercase tracking-[0.26em]"
-                }`}
+                className={`mt-2 text-[#B8A68A] ${isHi
+                  ? "font-devanagari text-xs tracking-[0.06em]"
+                  : "font-ui text-[10px] font-light uppercase tracking-[0.26em]"
+                  }`}
               >
                 {t.footer.production}
               </p>
               <a
                 href="mailto:info@kraftcreation.com"
-                className={`mt-5 text-[#D8CFC0]/80 transition-colors duration-300 hover:text-[#D9A441] ${
-                  isHi
-                    ? "font-devanagari text-sm"
-                    : "font-ui text-xs font-light tracking-[0.1em]"
-                }`}
+                className={`mt-5 text-[#D8CFC0]/80 transition-colors duration-300 hover:text-[#D9A441] ${isHi
+                  ? "font-devanagari text-sm"
+                  : "font-ui text-xs font-light tracking-[0.1em]"
+                  }`}
               >
                 {t.footer.location}
               </a>
               <p
-                className={`mt-3 text-[#D9A441]/70 ${
-                  isHi
-                    ? "font-devanagari text-xs tracking-[0.08em]"
-                    : "font-ui text-[10px] font-light uppercase tracking-[0.34em]"
-                }`}
+                className={`mt-3 text-[#D9A441]/70 ${isHi
+                  ? "font-devanagari text-xs tracking-[0.08em]"
+                  : "font-ui text-[10px] font-light uppercase tracking-[0.34em]"
+                  }`}
               >
                 {t.footer.tagline}
               </p>
@@ -235,11 +243,10 @@ export function NotifyFooter({ locale, emailInputRef }: NotifyFooterProps) {
                   <a
                     key={chapter.id}
                     href={`#${chapter.id}`}
-                    className={`group inline-flex items-center gap-1.5 text-[#B8A68A]/80 transition-colors duration-300 hover:text-[#EDE6DA] ${
-                      isHi
-                        ? "font-devanagari text-xs tracking-[0.04em]"
-                        : "font-ui text-[10px] font-light uppercase tracking-[0.2em]"
-                    }`}
+                    className={`group inline-flex items-center gap-1.5 text-[#B8A68A]/80 transition-colors duration-300 hover:text-[#EDE6DA] ${isHi
+                      ? "font-devanagari text-xs tracking-[0.04em]"
+                      : "font-ui text-[10px] font-light uppercase tracking-[0.2em]"
+                      }`}
                   >
                     <span className="font-cinzel text-[10px] text-[#D9A441]/70 group-hover:text-[#D9A441]">
                       {chapter.num}
@@ -255,11 +262,10 @@ export function NotifyFooter({ locale, emailInputRef }: NotifyFooterProps) {
                     key={key}
                     type="button"
                     onClick={() => setOpenModal(key)}
-                    className={`cursor-pointer transition-colors duration-300 hover:text-[#D9A441] ${
-                      isHi
-                        ? "font-devanagari text-xs text-[#B8A68A]/80"
-                        : "font-ui text-[11px] font-light tracking-[0.08em] text-[#B8A68A]/80"
-                    }`}
+                    className={`cursor-pointer transition-colors duration-300 hover:text-[#D9A441] ${isHi
+                      ? "font-devanagari text-xs text-[#B8A68A]/80"
+                      : "font-ui text-[11px] font-light tracking-[0.08em] text-[#B8A68A]/80"
+                      }`}
                   >
                     {t.footer.links[key]}
                   </button>
@@ -271,11 +277,10 @@ export function NotifyFooter({ locale, emailInputRef }: NotifyFooterProps) {
           {/* Hairline antique-gold divider & copyright line */}
           <div className="mt-9 border-t border-[#D9A441]/15 pt-5 text-center sm:mt-16 sm:pt-7">
             <p
-              className={`text-[#B8A68A]/70 ${
-                isHi
-                  ? "font-devanagari text-xs"
-                  : "font-ui text-[11px] font-light tracking-[0.06em]"
-              }`}
+              className={`text-[#B8A68A]/70 ${isHi
+                ? "font-devanagari text-xs"
+                : "font-ui text-[11px] font-light tracking-[0.06em]"
+                }`}
             >
               {t.footer.copyright}
             </p>
@@ -299,11 +304,10 @@ export function NotifyFooter({ locale, emailInputRef }: NotifyFooterProps) {
           >
             {/* Base embossed obsidian-to-gold relief wordmark */}
             <span
-              className={`block w-full whitespace-nowrap text-center ${
-                isHi
-                  ? "font-devanagari pb-3 text-[clamp(3rem,13.6vw,13rem)] font-normal leading-[1.2] tracking-[0.02em] sm:-mb-[0.1em] sm:pb-0"
-                  : "font-cinzel pb-2 text-[clamp(2.2rem,9.95vw,11.6rem)] font-medium uppercase leading-[0.94] tracking-[0.04em] sm:-mb-[0.12em] sm:pb-0 sm:leading-[0.9]"
-              } bg-gradient-to-b from-[#EDE6DA]/28 via-[#D9A441]/18 to-transparent bg-clip-text text-transparent drop-shadow-[0_-1px_0_rgba(217,164,65,0.22)]`}
+              className={`block w-full whitespace-nowrap text-center ${isHi
+                ? "font-devanagari pb-3 text-[clamp(3rem,13.6vw,13rem)] font-normal leading-[1.2] tracking-[0.02em] sm:-mb-[0.1em] sm:pb-0"
+                : "font-cinzel pb-2 text-[clamp(2.2rem,9.95vw,11.6rem)] font-medium uppercase leading-[0.94] tracking-[0.04em] sm:-mb-[0.12em] sm:pb-0 sm:leading-[0.9]"
+                } bg-gradient-to-b from-[#EDE6DA]/28 via-[#D9A441]/18 to-transparent bg-clip-text text-transparent drop-shadow-[0_-1px_0_rgba(217,164,65,0.22)]`}
             >
               {isHi ? "सहस्त्रबाहु" : "SAHASTRABAHU"}
             </span>
@@ -315,11 +319,10 @@ export function NotifyFooter({ locale, emailInputRef }: NotifyFooterProps) {
                 WebkitMaskImage: `radial-gradient(300px circle at ${spot.x}% ${spot.y}%, black 0%, rgba(0,0,0,0.48) 45%, transparent 78%)`,
                 maskImage: `radial-gradient(300px circle at ${spot.x}% ${spot.y}%, black 0%, rgba(0,0,0,0.48) 45%, transparent 78%)`,
               }}
-              className={`pointer-events-none absolute inset-0 block w-full whitespace-nowrap text-center transition-opacity duration-500 ${
-                isHi
-                  ? "font-devanagari pb-3 text-[clamp(3rem,13.6vw,13rem)] font-normal leading-[1.2] tracking-[0.02em] sm:-mb-[0.1em] sm:pb-0"
-                  : "font-cinzel pb-2 text-[clamp(2.2rem,9.95vw,11.6rem)] font-medium uppercase leading-[0.94] tracking-[0.04em] sm:-mb-[0.12em] sm:pb-0 sm:leading-[0.9]"
-              } bg-gradient-to-b from-[#F2C464]/90 via-[#D9A441]/55 to-transparent bg-clip-text text-transparent`}
+              className={`pointer-events-none absolute inset-0 block w-full whitespace-nowrap text-center transition-opacity duration-500 ${isHi
+                ? "font-devanagari pb-3 text-[clamp(3rem,13.6vw,13rem)] font-normal leading-[1.2] tracking-[0.02em] sm:-mb-[0.1em] sm:pb-0"
+                : "font-cinzel pb-2 text-[clamp(2.2rem,9.95vw,11.6rem)] font-medium uppercase leading-[0.94] tracking-[0.04em] sm:-mb-[0.12em] sm:pb-0 sm:leading-[0.9]"
+                } bg-gradient-to-b from-[#F2C464]/90 via-[#D9A441]/55 to-transparent bg-clip-text text-transparent`}
             >
               {isHi ? "सहस्त्रबाहु" : "SAHASTRABAHU"}
             </span>
@@ -361,21 +364,19 @@ export function NotifyFooter({ locale, emailInputRef }: NotifyFooterProps) {
                 <X className="h-5 w-5" />
               </button>
               <h3
-                className={`text-[#EDE6DA] ${
-                  isHi
-                    ? "font-devanagari text-xl"
-                    : "font-cinzel text-lg uppercase tracking-[0.14em]"
-                }`}
+                className={`text-[#EDE6DA] ${isHi
+                  ? "font-devanagari text-xl"
+                  : "font-cinzel text-lg uppercase tracking-[0.14em]"
+                  }`}
               >
                 {t.footer.modals[openModal].title}
               </h3>
               <div className="my-4 h-px w-12 bg-[#D9A441]" />
               <p
-                className={`whitespace-pre-line text-[#D8CFC0]/90 ${
-                  isHi
-                    ? "font-devanagari text-base leading-[1.8]"
-                    : "font-serif-editorial text-lg leading-[1.6]"
-                }`}
+                className={`whitespace-pre-line text-[#D8CFC0]/90 ${isHi
+                  ? "font-devanagari text-base leading-[1.8]"
+                  : "font-serif-editorial text-lg leading-[1.6]"
+                  }`}
               >
                 {t.footer.modals[openModal].body}
               </p>
